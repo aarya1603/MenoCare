@@ -2075,7 +2075,41 @@ let sendMessage =
 let chatMessages =
     document.querySelector("#chatMessages");
 
+   function addBotMessage(message) {
 
+    let messageDiv =
+        document.createElement("div");
+
+    messageDiv.className =
+        "bot-message";
+
+    messageDiv.innerText =
+        message;
+
+    chatMessages.appendChild(
+        messageDiv
+    );
+
+    chatMessages.scrollTop =
+        chatMessages.scrollHeight;
+}
+
+
+// ==========================================
+// SUGGESTED QUESTIONS
+// ==========================================
+
+function askSuggestedQuestion(question) {
+
+    if (chatInput == null) {
+        return;
+    }
+
+    chatInput.value = question;
+
+    sendChatMessage();
+
+}
 
 // ==========================================
 // SEND MESSAGE
@@ -2154,8 +2188,9 @@ function sendChatMessage() {
 
     // Send question to Flask
 
-    fetch(
-        "http://127.0.0.1:5000/chat",
+  fetch(
+    "http://127.0.0.1:5000/chat",
+    
         {
 
             method: "POST",

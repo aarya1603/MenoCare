@@ -1,6 +1,11 @@
 // ==========================================
-// MEN OCARE LOGIN / REGISTER
+// MENOCARE LOGIN / REGISTER
 // ==========================================
+
+
+// Flask backend address
+
+const API_URL = "http://127.0.0.1:5000";
 
 
 // Wait until the page is completely loaded
@@ -56,9 +61,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     "Creating account...";
 
 
-                // Send data to Flask
+                // Send registration information to Flask
 
-                fetch("http://127.0.0.1:5000/register", {
+                fetch(API_URL + "/register", {
 
                     method: "POST",
 
@@ -178,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // Send login information to Flask
 
-                fetch("http://127.0.0.1:5000/login", {
+                fetch(API_URL + "/login", {
 
                     method: "POST",
 
