@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file, send_from_directory
 from flask_cors import CORS
 import sqlite3
 import hashlib
@@ -69,8 +69,28 @@ create_database()
 
 @app.route("/")
 def home():
+    return send_file("index.html")
 
-    return "MenoCare Backend + Database is Working!"
+@app.route("/<path:filename>")
+def serve_frontend(filename):
+
+    allowed_files = [
+        "style.css",
+        "script.js",
+        "login.js",
+        "index.html",
+        "login.html",
+        "chatbot.html",
+        "symptoms.html",
+        "timeline.html",
+        "period.html",
+        "reports.html"
+    ]
+
+    if filename in allowed_files:
+        return send_from_directory(".", filename)
+
+    return "File not found", 404
 
 
 # ==========================================
