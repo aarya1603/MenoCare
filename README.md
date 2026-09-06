@@ -10,6 +10,10 @@ The platform combines health tracking, personalized data management, secure user
 
 ---
 
+## 🌐 Live Demo
+
+🚀 [MenoCare - Menopause Health Companion](https://menocare-1.onrender.com/)
+
 ## ✨ Features
 
 ### 🔐 User Authentication
